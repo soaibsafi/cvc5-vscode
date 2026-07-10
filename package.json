@@ -1,0 +1,152 @@
+{
+  "name": "cvc5-smt-solver",
+  "displayName": "cvc5 SMT Solver",
+  "description": "VS Code extension for SMT-LIB scripts with cvc5 solver integration via WebAssembly.",
+  "icon": "images/icon.png",
+  "version": "1.3.4",
+  "publisher": "Soaibuzzaman",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "smt2",
+        "aliases": [
+          "SMT2",
+          "smt2",
+          "SMT-LIB",
+          "smt-lib"
+        ],
+        "extensions": [
+          ".smt2"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "smt2",
+        "scopeName": "source.smt",
+        "path": "./syntaxes/smt.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "CVC5 Configuration",
+      "properties": {
+        "cvc5.timeout": {
+          "type": "number",
+          "default": 60000,
+          "description": "Timeout in milliseconds for cvc5 execution."
+        },
+        "cvc5.showCurrentLineCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Execute/Stop CodeLens button on the current line."
+        },
+        "cvc5.showSolveTime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the timestamp of the last solve operation and the time taken."
+        },
+        "cvc5.produceModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically pass `--produce-models` (`-m`) to cvc5 so `get-model` and `get-value` work without needing `(set-option :produce-models true)` in the script."
+        },
+        "cvc5.incremental": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically pass `--incremental` (`-i`) to cvc5 to support incremental solving with `push` and `pop` commands."
+        },
+        "cvc5.additionalArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional command-line arguments to pass to the cvc5 solver process (e.g., `[\"--verbose\"]`)."
+        },
+        "cvc5.showWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show diagnostic warnings and stderr output (such as missing `set-logic` recommendations) inside the cvc5 output panel."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "cvc5.run",
+        "title": "Execute cvc5",
+        "category": "cvc5"
+      },
+      {
+        "command": "cvc5.stop",
+        "title": "Stop cvc5",
+        "category": "cvc5"
+      },
+      {
+        "command": "cvc5.openSettings",
+        "title": "Open Settings",
+        "category": "cvc5"
+      }
+    ]
+  },
+  "keywords": [
+    "smt",
+    "smt-lib",
+    "cvc5",
+    "smt2",
+    "smt-lib-v2",
+    "solver"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soaibsafi/cvc5-vscode"
+  },
+  "author": {
+    "email": "mail@soaib.me",
+    "name": "Soaibuzzaman"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/soaibsafi/cvc5-vscode/issues"
+  },
+  "homepage": "https://github.com/soaibsafi/cvc5-vscode/#readme",
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
